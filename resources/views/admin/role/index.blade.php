@@ -6,7 +6,7 @@
 
     <h3 class="mb-3">Data Role</h3>
 
-    <a href="/admin/role/tambah" class="btn btn-primary mb-3">
+    <a href="{{ route('role.create') }}" class="btn btn-primary mb-3">
         Tambah Role
     </a>
 
@@ -32,25 +32,27 @@
                 <td>{{ $r->name }}</td>
 
                 <td>
-
                     @foreach($r->permissions as $p)
                     <span class="badge bg-success">
                         {{ $p->slug }}
                     </span>
                     @endforeach
-
                 </td>
 
                 <td>
 
-                    <a href="/admin/role/edit/{{ $r->id }}" class="btn btn-warning btn-sm">
+                    <a href="{{ route('role.edit', $r->id) }}" class="btn btn-warning btn-sm">
                         Edit
                     </a>
 
-                    <a href="/admin/role/delete/{{ $r->id }}" onclick="return confirm('Yakin ingin hapus?')"
-                        class="btn btn-danger btn-sm">
-                        Delete
-                    </a>
+                    <form action="{{ route('role.delete', $r->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+
+                        <button onclick="return confirm('Yakin ingin hapus?')" class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
 
                 </td>
 

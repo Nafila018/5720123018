@@ -6,7 +6,7 @@
 
     <h3 class="mb-3">Tambah Role</h3>
 
-    <form action="/admin/role/store" method="POST">
+    <form action="{{ route('role.store') }}" method="POST">
 
         @csrf
 
@@ -40,7 +40,7 @@
             Simpan
         </button>
 
-        <a href="/admin/role" class="btn btn-secondary">
+        <a href="{{ route('role.index') }}" class="btn btn-secondary">
             Kembali
         </a>
 
